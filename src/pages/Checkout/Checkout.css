@@ -1,0 +1,227 @@
+.checkout-loading, .checkout-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  gap: 16px;
+  color: var(--mid);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
+.checkout-spinner {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-top-color: var(--dark);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.checkout-layout {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px;
+}
+
+.checkout-card {
+  border: 0.5px solid var(--border);
+  margin-bottom: 20px;
+}
+
+.checkout-card-header {
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+  padding: 16px 20px;
+  border-bottom: 0.5px solid var(--border);
+  background: var(--cream2);
+}
+
+.checkout-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  padding: 20px;
+}
+
+.checkout-meta-grid > div {
+  border-right: 0.5px solid var(--border);
+  padding-right: 20px;
+  padding-left: 0;
+}
+
+.checkout-meta-grid > div:not(:first-child) {
+  padding-left: 20px;
+}
+
+.checkout-meta-grid > div:last-child { border-right: none; }
+
+.checkout-meta-label {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 6px;
+}
+
+.checkout-meta-val {
+  font-size: 13px;
+  color: var(--dark);
+  word-break: break-all;
+}
+
+.checkout-total-val {
+  font-weight: 600;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.checkout-coupon-badge {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--danger);
+  color: var(--cream);
+  padding: 3px 8px;
+  font-weight: 400;
+}
+
+.checkout-address {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.checkout-address p {
+  font-size: 13px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+.checkout-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 20px;
+  padding: 20px;
+  border-top: 0.5px solid var(--border);
+  align-items: start;
+}
+
+.checkout-item:first-child { border-top: none; }
+
+.checkout-item-img {
+  width: 80px;
+  height: 60px;
+  background: var(--cream2);
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+}
+
+.checkout-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.checkout-item-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark);
+  margin-bottom: 4px;
+  text-transform: capitalize;
+}
+
+.checkout-item-meta {
+  font-size: 12px;
+  color: var(--mid);
+  line-height: 1.6;
+}
+
+.co-sold {
+  color: var(--light);
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.checkout-item-price {
+  font-size: 15px;
+  color: var(--dark);
+  font-weight: 500;
+  white-space: nowrap;
+  text-align: right;
+}
+
+.checkout-item-tax {
+  display: block;
+  font-size: 10px;
+  color: var(--light);
+  font-weight: 400;
+  margin-top: 2px;
+}
+
+.checkout-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 0.5px solid var(--border);
+  margin-bottom: 20px;
+  background: #fff8f0;
+  border-color: #f0c090;
+}
+
+.checkout-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.checkout-status-title {
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.checkout-status-sub {
+  font-size: 12px;
+  color: var(--mid);
+}
+
+.checkout-pay-options {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+.checkout-pay-btn {
+  flex: 1;
+  min-width: 160px;
+  padding: 16px;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .checkout-layout { padding: 20px; }
+  .checkout-meta-grid { grid-template-columns: 1fr; gap: 16px; }
+  .checkout-meta-grid > div { border-right: none; border-bottom: 0.5px solid var(--border); padding-bottom: 16px; padding-left: 0; }
+  .checkout-meta-grid > div:last-child { border-bottom: none; }
+  .checkout-item { grid-template-columns: 60px 1fr; }
+  .checkout-item-price { grid-column: 1 / -1; text-align: left; }
+}

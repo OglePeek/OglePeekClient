@@ -1,0 +1,302 @@
+/* ═══════════════════════════════════════════════════════════
+   RELATED PRODUCTS — clean horizontal strip
+   Used on: SingleProduct · Cart · Wishlist
+═══════════════════════════════════════════════════════════ */
+
+.rp-section {
+  padding: 72px 0 88px;
+  background: var(--cream);
+}
+
+/* ── Header ── */
+.rp-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 48px 36px;
+}
+
+.rp-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--light);
+  margin-bottom: 10px;
+}
+
+.rp-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 28px;
+  font-weight: 400;
+  color: var(--dark);
+  line-height: 1.1;
+  margin: 0;
+}
+
+.rp-header-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.rp-view-all {
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+  text-decoration: none;
+  border-bottom: 0.5px solid currentColor;
+  padding-bottom: 2px;
+  transition: color 0.2s;
+}
+
+.rp-view-all:hover { color: var(--dark); }
+
+/* ── Arrow buttons ── */
+.rp-arrows {
+  display: flex;
+  gap: 4px;
+}
+
+.rp-arrow {
+  width: 34px;
+  height: 34px;
+  border: 0.5px solid var(--border);
+  background: transparent;
+  color: var(--dark);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.18s, color 0.18s;
+  line-height: 1;
+}
+
+.rp-arrow:hover {
+  background: var(--dark);
+  color: var(--cream);
+  border-color: var(--dark);
+}
+
+.rp-arrow.disabled {
+  opacity: 0.22;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* ── Track wrapper ── */
+.rp-track-wrap {
+  position: relative;
+}
+
+/* ── Scroll track — clean, no gap borders ── */
+.rp-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 0 48px 24px;
+}
+
+.rp-track::-webkit-scrollbar { display: none; }
+
+/* ── Edge fades ── */
+.rp-fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 64px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.rp-fade--left  { left:  0; background: linear-gradient(to right, var(--cream), transparent); }
+.rp-fade--right { right: 0; background: linear-gradient(to left,  var(--cream), transparent); }
+
+/* ── Product card ── */
+.rp-card {
+  flex: 0 0 200px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+}
+
+/* Image wrap — square aspect */
+.rp-img-wrap {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--cream2);
+  position: relative;
+}
+
+.rp-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.rp-card:hover .rp-img-wrap img {
+  transform: scale(1.04);
+}
+
+.rp-img-empty {
+  width: 100%;
+  height: 100%;
+  background: var(--cream2);
+}
+
+/* ── Wishlist heart — top-right ── */
+.rp-wish-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: rgba(247, 245, 240, 0.82);
+  color: var(--mid);
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s, background 0.2s;
+}
+
+.rp-card:hover .rp-wish-btn { opacity: 1; }
+.rp-wish-btn.wished {
+  opacity: 1;
+  color: #b94040;
+}
+.rp-wish-btn:hover { background: var(--cream); }
+
+/* ── Quick-add bar — slides up from bottom ── */
+.rp-quick-add {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  transform: translateY(100%);
+  transition: transform 0.24s ease;
+}
+
+.rp-card:hover .rp-quick-add {
+  transform: translateY(0);
+}
+
+.rp-quick-add-btn {
+  width: 100%;
+  background: rgba(26, 25, 23, 0.82);
+  color: var(--cream);
+  border: none;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 11px 12px;
+  font-family: inherit;
+  transition: background 0.18s;
+  white-space: nowrap;
+}
+
+.rp-quick-add-btn:hover { background: var(--dark); }
+
+/* ── Card info ── */
+.rp-info {
+  padding: 12px 2px 0;
+}
+
+.rp-name {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dark);
+  margin-bottom: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rp-price {
+  font-size: 12px;
+  color: var(--mid);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* ── Skeleton ── */
+.rp-card--skeleton { pointer-events: none; }
+
+.rp-skeleton-img {
+  background: linear-gradient(
+    90deg,
+    var(--cream2) 25%,
+    var(--border) 50%,
+    var(--cream2) 75%
+  );
+  background-size: 200% 100%;
+  animation: rp-shimmer 1.5s infinite;
+}
+
+.rp-skeleton-line {
+  height: 9px;
+  background: var(--border);
+  margin-bottom: 8px;
+  border-radius: 1px;
+}
+
+@keyframes rp-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+
+@media (max-width: 1024px) {
+  .rp-header { padding: 0 32px 32px; }
+  .rp-track  { padding: 0 32px 24px; gap: 16px; }
+  .rp-card   { flex: 0 0 176px; }
+}
+
+@media (max-width: 768px) {
+  .rp-section { padding: 52px 0 64px; }
+  .rp-header  { padding: 0 20px 28px; }
+  .rp-track   { padding: 0 20px 20px; gap: 12px; }
+  .rp-title   { font-size: 22px; }
+  .rp-arrows  { display: none; }
+  .rp-card    { flex: 0 0 158px; }
+
+  /* Always show heart on touch */
+  .rp-wish-btn { opacity: 1; }
+
+  /* Always show quick-add bar on touch */
+  .rp-quick-add {
+    transform: translateY(0);
+  }
+
+  .rp-quick-add-btn {
+    background: rgba(26, 25, 23, 0.65);
+    font-size: 8px;
+    padding: 9px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rp-card  { flex: 0 0 140px; }
+  .rp-name  { font-size: 10px; }
+  .rp-price { font-size: 11px; }
+  .rp-info  { padding: 10px 2px 0; }
+}
