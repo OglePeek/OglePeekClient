@@ -182,7 +182,7 @@ nav.navbar.scrolled {
 /* The dropdown panel */
 .nav-profile-dropdown {
   position: absolute;
-  top: calc(100% + 18px);
+  top: 100%;           /* flush to trigger — no gap so hover stays active */
   right: 0;
   width: 196px;
   background: var(--cream);
@@ -191,6 +191,7 @@ nav.navbar.scrolled {
   display: flex;
   flex-direction: column;
   padding: 8px 0;
+  padding-top: 22px;   /* visual gap pushed inside — hover bridge is seamless */
   z-index: 300;
 
   /* Hidden by default */
