@@ -66,9 +66,6 @@ const Navbar = () => {
             </Link>
           </li>
           <li>
-            <Link to="/products" onClick={() => setMenuOpen(false)}>Lookbook</Link>
-          </li>
-          <li>
             <a href="/#stores" onClick={(e) => handleAnchorNav(e, "stores")}>Stores</a>
           </li>
         </ul>
@@ -149,9 +146,6 @@ const Navbar = () => {
               <Link to="/products" className={isActive("/products") ? "active" : ""} onClick={() => setMenuOpen(false)}>
                 Collection
               </Link>
-            </li>
-            <li>
-              <Link to="/products" onClick={() => setMenuOpen(false)}>Lookbook</Link>
             </li>
             <li>
               <a href="/#stores" onClick={(e) => handleAnchorNav(e, "stores")}>Stores</a>
